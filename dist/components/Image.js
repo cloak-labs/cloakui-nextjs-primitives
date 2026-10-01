@@ -1,4 +1,4 @@
-import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import React from "react";
 import NextImage from "next/image";
 import { Link } from "./Link";
@@ -10,9 +10,13 @@ export const Image = React.forwardRef(({ src, href, target, width = 800, height 
         : undefined;
     const instanceOnClick = onClick;
     const cntrProps = {
-        className: cx("group relative flex flex-col", onClick && "cursor-pointer", React.isValidElement(cntrElement) ? cntrElement.props.className : undefined, cntrClassName), // this relative wrapper is important
+        className: cx("group relative flex flex-col", onClick && "cursor-pointer", React.isValidElement(cntrElement)
+            ? cntrElement.props.className
+            : undefined, cntrClassName), // this relative wrapper is important
         style: {
-            ...(React.isValidElement(cntrElement) ? cntrElement.props.style : undefined),
+            ...(React.isValidElement(cntrElement)
+                ? cntrElement.props.style
+                : undefined),
             ...cntrStyle,
         },
         onClick: elementOnClick || instanceOnClick

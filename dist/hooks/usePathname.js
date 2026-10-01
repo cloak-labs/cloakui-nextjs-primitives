@@ -27,10 +27,5 @@ export function usePathname(options) {
             return stripQueryAndHash(window.location.pathname + window.location.search);
         }
         return "/";
-    }, [
-        pagesRouter?.asPath,
-        appPathname,
-        appSearchParams,
-        includeSearchParams,
-    ]);
+    }, [pagesRouter?.asPath, appPathname, appSearchParams, includeSearchParams]);
 }
