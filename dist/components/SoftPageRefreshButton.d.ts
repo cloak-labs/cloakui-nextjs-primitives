@@ -1,4 +1,3 @@
-/// <reference types="react" />
 export type SoftPageRefreshButtonProps = {
     pageData: Record<string, any>;
 };
