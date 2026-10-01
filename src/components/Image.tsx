@@ -45,7 +45,7 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
     ref,
   ) => {
     const Wrapper = caption ? "figure" : "div"; // important for accessiblity reasons to wrap image with <figure> when it has an accompanying caption
-    
+
     const elementOnClick = React.isValidElement(cntrElement)
       ? cntrElement.props.onClick
       : undefined;
@@ -60,11 +60,15 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
       className: cx(
         "group relative flex flex-col",
         onClick && "cursor-pointer",
-        React.isValidElement(cntrElement) ? cntrElement.props.className : undefined,
+        React.isValidElement(cntrElement)
+          ? cntrElement.props.className
+          : undefined,
         cntrClassName,
       ), // this relative wrapper is important
       style: {
-        ...(React.isValidElement(cntrElement) ? cntrElement.props.style : undefined),
+        ...(React.isValidElement(cntrElement)
+          ? cntrElement.props.style
+          : undefined),
         ...cntrStyle,
       },
       onClick:

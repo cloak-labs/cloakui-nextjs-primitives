@@ -9,7 +9,9 @@ import { useNextRouterHooks } from "./useNextRouterHooks";
  * Pages Router: derived from `router.asPath` (query/hash stripped).
  * App Router: `usePathname()` (optionally with search params when `includeSearchParams` is true).
  */
-export function usePathname(options?: { includeSearchParams?: boolean }): string {
+export function usePathname(options?: {
+  includeSearchParams?: boolean;
+}): string {
   const includeSearchParams = options?.includeSearchParams ?? false;
   const { pagesRouter, appPathname, appSearchParams } = useNextRouterHooks({
     includeSearchParams,
@@ -29,14 +31,11 @@ export function usePathname(options?: { includeSearchParams?: boolean }): string
     }
 
     if (typeof window !== "undefined") {
-      return stripQueryAndHash(window.location.pathname + window.location.search);
+      return stripQueryAndHash(
+        window.location.pathname + window.location.search,
+      );
     }
 
     return "/";
-  }, [
-    pagesRouter?.asPath,
-    appPathname,
-    appSearchParams,
-    includeSearchParams,
-  ]);
+  }, [pagesRouter?.asPath, appPathname, appSearchParams, includeSearchParams]);
 }

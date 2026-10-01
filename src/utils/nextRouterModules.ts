@@ -1,10 +1,7 @@
 import type { NextRouter } from "next/router";
 import type { ReadonlyURLSearchParams } from "next/navigation";
 
-export type PagesRouterModule = Pick<
-  typeof import("next/router"),
-  "useRouter"
->;
+export type PagesRouterModule = Pick<typeof import("next/router"), "useRouter">;
 
 export type AppRouterModule = Pick<
   typeof import("next/navigation"),

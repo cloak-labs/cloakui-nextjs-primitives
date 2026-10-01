@@ -25,12 +25,12 @@ export const Link = React.forwardRef<React.ElementRef<"a">, LinkProps>(
       href,
       ...props
     },
-    ref
+    ref,
   ) => {
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
     const _isAnchorLink = React.useMemo(
       () => isAnchorLink(href, baseUrl),
-      [href, baseUrl]
+      [href, baseUrl],
     );
 
     const internalLinkComponent = React.useMemo(
@@ -53,7 +53,7 @@ export const Link = React.forwardRef<React.ElementRef<"a">, LinkProps>(
         prefetch,
         shallow,
         locale,
-      ]
+      ],
     );
 
     return (
@@ -65,7 +65,7 @@ export const Link = React.forwardRef<React.ElementRef<"a">, LinkProps>(
         {...props}
       />
     );
-  }
+  },
 );
 
 Link.displayName = "Link";
