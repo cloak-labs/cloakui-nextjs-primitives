@@ -9,7 +9,9 @@ export function getNextRouterModules() {
     let pages = null;
     let app = null;
     try {
-        pages = require("next/router");
+        // `next/router` would bundle the whole Pages Router into App Router builds;
+        // the compat hook only reads its context and returns null outside it.
+        pages = require("next/compat/router");
     }
     catch {
         // Pages Router not available

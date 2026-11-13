@@ -1,7 +1,10 @@
 import type { NextRouter } from "next/router";
 import type { ReadonlyURLSearchParams } from "next/navigation";
 
-export type PagesRouterModule = Pick<typeof import("next/router"), "useRouter">;
+export type PagesRouterModule = Pick<
+  typeof import("next/compat/router"),
+  "useRouter"
+>;
 
 export type AppRouterModule = Pick<
   typeof import("next/navigation"),
@@ -31,7 +34,9 @@ export function getNextRouterModules(): NextRouterModules {
   let app: AppRouterModule | null = null;
 
   try {
-    pages = require("next/router") as PagesRouterModule;
+    // `next/router` would bundle the whole Pages Router into App Router builds;
+    // the compat hook only reads its context and returns null outside it.
+    pages = require("next/compat/router") as PagesRouterModule;
   } catch {
     // Pages Router not available
   }

@@ -1,5 +1,6 @@
 import React from "react";
 import NextImage from "next/image";
+import { DeferredImage } from "./DeferredImage";
 import { Link } from "./Link";
 import { cx } from "@cloakui/styles";
 import type { TImageProps } from "@cloakui/types";
@@ -80,6 +81,23 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
           : undefined,
     };
 
+    const imageProps = {
+      src,
+      className,
+      style,
+      width: props.fill ? undefined : width,
+      height: props.fill ? undefined : height,
+      alt,
+      quality,
+      priority,
+      // prevent user error by not allowing placeholder == 'blur' when user hasn't defined a blurDataURL
+      placeholder: (placeholder == "blur" && blurDataURL ? "blur" : "empty") as
+        | "blur"
+        | "empty",
+      blurDataURL,
+      ...props,
+    };
+
     const children = (
       <>
         <Link
@@ -88,22 +106,7 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
           {...(href ? { target, className: "h-full relative" } : {})}
           fallbackAs={React.Fragment}
         >
-          <NextImage
-            ref={ref}
-            src={src}
-            className={className}
-            style={style}
-            width={width}
-            height={height}
-            alt={alt}
-            quality={quality}
-            priority={priority}
-            placeholder={
-              placeholder == "blur" ? (blurDataURL ? "blur" : "empty") : "empty"
-            } // prevent user error by not allowing placeholder == 'blur' when user hasn't defined a blurDataURL
-            blurDataURL={blurDataURL}
-            {...props}
-          />
+          <DeferredImage ref={ref} {...imageProps} />
         </Link>
         {caption && (
           <figcaption
