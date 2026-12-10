@@ -67,7 +67,7 @@
     "next": ">= 13.x",
     "react": ">= 19.0.0",
     "react-dom": ">= 19.0.0",
-    "@cloakui/react-primitives": ">= 0.3.x",
+    "@cloakui/react-primitives": ">=0.3.4",
     "@cloakui/styles": ">= 0.3.x"
   },
   "publishConfig": {
